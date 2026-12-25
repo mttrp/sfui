@@ -1,0 +1,86 @@
+//
+// Created by metatropeas on 11/7/26.
+//
+
+#pragma once
+#include <set>
+#include <string>
+#include <vector>
+#include <SFML/Graphics/Rect.hpp>
+
+namespace sfui {
+class ContainerInterface;
+
+class Element {
+    std::set<std::string> attributes;
+public:
+    virtual ~Element() = default;
+
+    enum class Type : int32_t {
+        TextButton  = 1 << 0,
+        IconButton  = 1 << 1,
+        HContainer  = 1 << 2,
+        VContainer  = 1 << 3,
+        Label       = 1 << 4,
+        ScrollBar   = 1 << 5,
+
+        any_Container   = HContainer | VContainer,
+        any_Button      = TextButton | IconButton,
+    } type;
+
+    explicit Element(Type type)
+        : type(type) {}
+
+    [[nodiscard]] bool isContainer() const {
+        return int(type) & int(Type::any_Container);
+    }
+    [[nodiscard]] bool isButton() const {
+        return int(type) & int(Type::any_Button);
+    }
+
+    [[nodiscard]] bool hasAttribute(const std::string& attr) const;
+    void addAttribute(const std::string& attr);
+    void delAttribute(const std::string& attr);
+
+    void lock() {
+        if (!locked)
+            onLocked();
+        locked = true;
+    }
+    void unlock() {
+        if (locked)
+            onUnlocked();
+        locked = false;
+    }
+
+    // An element input is disabled (if it has some)
+    bool locked = false;
+    // An element is invisible but still takes up place in containers
+    bool hidden = false;
+
+    ContainerInterface* parent = nullptr;
+    bool deleteRq = false;
+
+    sf::FloatRect bounds;
+
+    virtual void setPosition(const sf::Vector2f& pos) = 0;
+    // not sure if that should be virtual or this implementation is enough
+    [[nodiscard]] sf::Vector2f getPosition() const {
+        return bounds.getPosition();
+    }
+
+    void move(const sf::Vector2f& delta) {
+        setPosition(getPosition() + delta);
+    }
+
+    virtual void onLocked() {}
+    virtual void onUnlocked() {}
+
+    virtual void update() = 0;
+    virtual void draw() = 0;
+};
+
+void filter_out_by_type(std::vector<Element*>& vec, Element::Type typeToErase);
+void filter_by_type(std::vector<Element*>& vec, Element::Type typeToKeep);
+
+}

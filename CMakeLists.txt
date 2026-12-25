@@ -3,7 +3,9 @@ project(sfui)
 
 set(CMAKE_CXX_STANDARD 17)
 
-add_library(sfui STATIC
+option(EXAMPLE "asedw3ewrwed" OFF)
+
+add_library(sfui
         ButtonInterface.cpp
         ButtonInterface.hpp
         ContainerInterface.cpp
@@ -22,3 +24,16 @@ add_library(sfui STATIC
         TextButton.hpp
         VContainerElement.cpp
         VContainerElement.hpp)
+
+if(EXAMPLE)
+    find_package(SFML 2.5 REQUIRED system window graphics)
+
+    add_executable(sfui_ex
+            example/main.cpp
+            example/main.hpp
+            example/sfui-io.cpp)
+
+    target_link_libraries(sfui_ex
+            sfml-system sfml-window sfml-graphics
+            sfui)
+endif ()

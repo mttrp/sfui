@@ -1,0 +1,5 @@
+/example/cmake-build-debug/
+cmake-build-debug/
+cmake-build-debug-example/
+
+.idea

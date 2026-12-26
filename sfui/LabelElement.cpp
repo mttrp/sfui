@@ -79,7 +79,7 @@ void LabelElement::update() {
 void LabelElement::draw() {
     if (invisible)
         return;
-    io_draw_callback(text);
+    io_draw(text);
 }
 } // gui
 // app

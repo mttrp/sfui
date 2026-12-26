@@ -3,7 +3,6 @@
 //
 
 #pragma once
-#include <string>
 #include <SFML/Graphics/Text.hpp>
 
 #include "Element.hpp"

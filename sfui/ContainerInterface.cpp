@@ -131,7 +131,7 @@ void ContainerInterface::draw() {
     if (invisible)
         return;
 
-    io_draw_callback(back);
+    io_draw(back);
     for (auto* e : elements) {
         e->draw();
     }

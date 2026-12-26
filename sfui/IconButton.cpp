@@ -47,6 +47,6 @@ void IconButton::update_impl() {
 }
 
 void IconButton::draw_impl() {
-    io_draw_callback(sprite);
+    io_draw(sprite);
 }
 }

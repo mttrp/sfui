@@ -4,10 +4,6 @@
 
 #include "ScrollBarElement.hpp"
 
-#include <SFML/Graphics/RectangleShape.hpp>
-#include <SFML/Graphics/RenderTexture.hpp>
-#include <utility>
-
 #include "sfui-io.hpp"
 
 namespace sfui {
@@ -141,15 +137,15 @@ void ScrollBarElement::draw() {
     if (invisible)
         return;
 
-    io_draw_callback(barRect);
-    io_draw_callback(scrollerCircle);
+    io_draw(barRect);
+    io_draw(scrollerCircle);
 
     if (showPercentage &&
         interactionClock.getElapsedTime() < interactionDelay) {
         text.setPosition(scrollerCircle.getPosition());
         std::string str = std::to_string(int(val)) + '%';
         text.setString(str);
-        io_draw_callback(text);
+        io_draw(text);
     }
 }
 }

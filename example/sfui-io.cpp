@@ -24,7 +24,7 @@ sf::Cursor::Type cursorType;
 
 namespace sfui {
 
-void io_draw_callback(const sf::Drawable& drawable) {
+void io_draw(const sf::Drawable& drawable) {
     window.draw(drawable);
 }
 

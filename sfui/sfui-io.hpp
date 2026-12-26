@@ -11,7 +11,7 @@ namespace sfui {
 
 // These are the functions you have to implement yourself in your program.
 
-void io_draw_callback(const sf::Drawable& drawable);
+void io_draw(const sf::Drawable& drawable);
 
 const sf::Texture& io_get_texture(const std::string& path);
 const sf::Font& io_get_default_font();

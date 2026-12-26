@@ -7,7 +7,7 @@
 #include "sfui-io.hpp"
 
 namespace sfui {
-TextButton::TextButton(const std::string &string, float margin)
+TextButton::TextButton(const sf::String &string, float margin)
     : ButtonInterface(Type::TextButton), margin(margin) {
     inner = new LabelElement(string);
 
@@ -34,7 +34,7 @@ void TextButton::update_impl() {
 }
 
 void TextButton::draw_impl() {
-    io_draw_callback(back);
+    io_draw(back);
     inner->draw();
 }
 }

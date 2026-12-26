@@ -27,7 +27,8 @@ add_library(sfui
         sfui/VContainerElement.cpp
         sfui/VContainerElement.hpp
         xml-to-sfui/xml-to-sfui.cpp
-        xml-to-sfui/xml-to-sfui.hpp)
+        xml-to-sfui/xml-to-sfui.hpp
+)
 
 target_link_libraries(sfui
         sfml-system sfml-window sfml-graphics)

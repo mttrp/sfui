@@ -68,11 +68,11 @@ void ButtonInterface::draw() {
 
     if (pressed || locked) {
         mask.setFillColor(sf::Color(0, 0, 0, 128));
-        io_draw_callback(mask);
+        io_draw(mask);
     }
     else if (hovered) {
         mask.setFillColor(sf::Color(255, 255, 255, 128));
-        io_draw_callback(mask);
+        io_draw(mask);
     }
 }
 } // app

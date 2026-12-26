@@ -3,8 +3,6 @@
 //
 
 #pragma once
-#include <SFML/Graphics/Text.hpp>
-
 #include "ButtonInterface.hpp"
 #include "LabelElement.hpp"
 
@@ -17,10 +15,10 @@ class TextButton : public ButtonInterface {
     float margin = 0.0f;
 public:
 
-    TextButton(const std::string& string, float outline);
+    TextButton(const sf::String& string, float margin);
 
     // this one feels really wrong to me but at the same time it is a flexible approach so why not
-    LabelElement* getLabel() const { return inner; }
+    LabelElement* getLabel() { return inner; }
 
     void setPosition(const sf::Vector2f &pos) override;
 

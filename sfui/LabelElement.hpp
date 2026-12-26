@@ -12,11 +12,14 @@ namespace sfui {
 
 class LabelElement : public Element {
     sf::Text text;
-public:
-    explicit LabelElement(const std::string& string);
 
-    void setString(const std::string& string);
+    void fit();
+public:
+    explicit LabelElement(const sf::String& string);
+
+    void setString(const sf::String& string);
     void setFillColor(const sf::Color& color);
+    void setCharacterSize(unsigned  int size);
 
     void setPosition(const sf::Vector2f &pos) override;
 

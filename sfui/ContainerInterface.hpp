@@ -12,23 +12,24 @@ namespace sfui {
 
 class ContainerInterface : public Element {
 protected:
-    // Layout inner elements
-    virtual void layout_impl() = 0;
-    // Resize outer body
-    virtual void fit_impl() = 0;
-public:
-    ContainerInterface(Type type, float margin, float spacing);
-    ~ContainerInterface() override;
-
     sf::RectangleShape back;
     float margin = 0.0f;
     float spacing = 0.0f;
+
+    // Layout inner elements
+    virtual void layout() = 0;
+    // Resize outer body
+    virtual void fit() = 0;
+public:
+    ContainerInterface(Type type, float margin, float spacing);
+    ~ContainerInterface() override;
 
     std::vector<Element*> elements;
 
     std::vector<Element*> querySelector(const std::string& attr);
     std::vector<Element*> recursiveSelector() const;
 
+    // layout() + fit()
     void rebuild();
 
     void push(Element* el);

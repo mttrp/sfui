@@ -62,8 +62,12 @@ std::vector<Element *> ContainerInterface::recursiveSelector() const {
 }
 
 void ContainerInterface::rebuild() {
-    layout_impl();
-    fit_impl();
+    layout();
+    fit();
+
+    // TODO: a single change triggers recursive rebuilding of the entire ui what the fuck
+    if (parent)
+        parent->rebuild();
 }
 
 void ContainerInterface::push(Element *el) {
@@ -71,8 +75,7 @@ void ContainerInterface::push(Element *el) {
 
     el->parent = this;
 
-    layout_impl();
-    fit_impl();
+    rebuild();
 }
 
 void ContainerInterface::pop(Element *el) {
@@ -84,8 +87,7 @@ void ContainerInterface::pop(Element *el) {
         }
     }
 
-    layout_impl();
-    fit_impl();
+    rebuild();
 }
 
 void ContainerInterface::makeTransparent() {
@@ -104,7 +106,7 @@ void ContainerInterface::setPosition(const sf::Vector2f &pos) {
 }
 
 void ContainerInterface::update() {
-    if (hidden)
+    if (invisible)
         return;
 
     // we HAVE to iterate it with indexes because some elements might edit the container elements
@@ -116,10 +118,10 @@ void ContainerInterface::update() {
 }
 
 void ContainerInterface::draw() {
-    if (hidden)
+    if (invisible)
         return;
 
-    sfui::io_draw_callback(back);
+    io_draw_callback(back);
     for (auto* e : elements) {
         e->draw();
     }

@@ -3,7 +3,9 @@ project(sfui)
 
 set(CMAKE_CXX_STANDARD 17)
 
-option(EXAMPLE "asedw3ewrwed" OFF)
+option(SFUI_EXAMPLE "build demo executable" OFF)
+
+find_package(SFML 2.5 REQUIRED system window graphics)
 
 add_library(sfui
         sfui/ButtonInterface.cpp
@@ -25,17 +27,17 @@ add_library(sfui
         sfui/VContainerElement.cpp
         sfui/VContainerElement.hpp)
 
-if(EXAMPLE)
-    find_package(SFML 2.5 REQUIRED system window graphics)
+target_link_libraries(sfui
+        sfml-system sfml-window sfml-graphics)
 
+include_directories(.)
+
+if(SFUI_EXAMPLE)
     add_executable(sfui_ex
             example/main.cpp
             example/main.hpp
             example/sfui-io.cpp)
 
-    target_include_directories(sfui_ex PUBLIC .)
-
     target_link_libraries(sfui_ex
-            sfml-system sfml-window sfml-graphics
             sfui)
 endif ()

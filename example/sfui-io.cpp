@@ -53,9 +53,6 @@ const sf::Font& io_get_default_font() {
 sf::Vector2f io_mouse_get_local_pos() {
     return (sf::Vector2f)sf::Mouse::getPosition(window);
 }
-sf::Vector2f io_mouse_get_global_pos() {
-    return window.mapPixelToCoords(sf::Mouse::getPosition(window));
-}
 float io_mouse_get_frame_scroll() {
     return frame_scroll;
 }

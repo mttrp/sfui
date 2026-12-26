@@ -17,15 +17,16 @@ const button_callback void_cb = [](auto){};
 
 class ButtonInterface : public Element {
 protected:
-    virtual void update_impl() = 0;
-    virtual void draw_impl() = 0;
-public:
     sf::RectangleShape mask;
 
     bool hovered = false;
     bool pressed = false;
 
+    virtual void update_impl() = 0;
+    virtual void draw_impl() = 0;
+public:
     button_callback callback;
+    bool holdable = false;
 
     explicit ButtonInterface(Type type);
 

@@ -13,8 +13,8 @@ public:
     explicit VContainerElement(float margin, float spacing)
         : ContainerInterface(Type::VContainer, margin, spacing) {}
 
-    void layout_impl() override;
-    void fit_impl() override;
+    void layout() override;
+    void fit() override;
 };
 
 } // sfui

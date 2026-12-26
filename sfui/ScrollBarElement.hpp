@@ -3,33 +3,44 @@
 //
 
 #pragma once
-#include <SFML/Graphics/Sprite.hpp>
+#include <functional>
+#include <SFML/Graphics/CircleShape.hpp>
+#include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Graphics/Text.hpp>
-#include <SFML/Graphics/Texture.hpp>
+#include <SFML/System/Clock.hpp>
 
 #include "Element.hpp"
 
 namespace sfui {
 
+class ScrollBarElement;
+
+using scroll_callback = std::function<void(ScrollBarElement*)>;
+
 class ScrollBarElement : public Element {
-    sf::Texture barTexture;
-    sf::Sprite scrollerSprite;
-    sf::Sprite barSprite;
     sf::Text text;
+    sf::RectangleShape barRect;
+    sf::CircleShape scrollerCircle;
 
     float val = 0.0f;
 
+    float length = 0.0f;
     float margin = 0.0f;
+
     bool grabbed = false;
     bool hovered = false;
-
-    void prerender(float length);
-
-    void grab();
-public:
-    ScrollBarElement(float length, bool showPercentage);
+    sf::Clock interactionClock;
 
     bool showPercentage = false;
+
+    void grab();
+protected:
+    scroll_callback callback;
+
+    // seconds to temporarily display percentage after any kind of interaction
+    sf::Time interactionDelay = sf::seconds(0.5f);
+public:
+    ScrollBarElement(float length, bool showPercentage);
 
     void setPosition(const sf::Vector2f &pos) override;
 
@@ -38,6 +49,7 @@ public:
     float getValue() const {
         return val;
     }
+    void setCallback(scroll_callback cb);
 
     void onLocked() override;
     void onUnlocked() override;

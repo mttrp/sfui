@@ -20,7 +20,7 @@ void ButtonInterface::setPosition(const sf::Vector2f &pos) {
 }
 
 void ButtonInterface::update() {
-    if (hidden)
+    if (invisible)
         return;
 
     if (locked) {
@@ -32,8 +32,12 @@ void ButtonInterface::update() {
         hovered = true;
 
         if (io_mouse_button_pressed(sf::Mouse::Left)) {
+            if (pressed) {
+                if (!holdable)
+                    return;
+            }
+
             pressed = true;
-            //locked = true;
             if (callback)
                 callback(this);
             return;
@@ -51,7 +55,7 @@ void ButtonInterface::update() {
 }
 
 void ButtonInterface::draw() {
-    if (hidden)
+    if (invisible)
         return;
 
     draw_impl();

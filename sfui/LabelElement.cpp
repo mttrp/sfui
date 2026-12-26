@@ -8,18 +8,7 @@
 #include "sfui-io.hpp"
 
 namespace sfui {
-
-LabelElement::LabelElement(const std::string &string)
-    : Element(Type::Label) {
-    text.setFont(io_get_default_font());
-    text.setCharacterSize(24);
-
-    setString(string);
-}
-
-void LabelElement::setString(const std::string &string) {
-    text.setString(string);
-
+void LabelElement::fit() {
     float xs = text.getCharacterSize() / 2.0f;
     float ys = text.getCharacterSize();
 
@@ -29,8 +18,10 @@ void LabelElement::setString(const std::string &string) {
     float x = 0.0f;
     float y = ys;
 
-    for (auto c : string) {
-        if (c == '\n') {
+    const auto str = text.getString();
+
+    for (int i = 0; i < str.getSize(); i++) {
+        if (str[i] == '\n') {
             if (x > w) {
                 w = x;
             }
@@ -52,8 +43,26 @@ void LabelElement::setString(const std::string &string) {
         parent->rebuild();
 }
 
+LabelElement::LabelElement(const sf::String &string)
+    : Element(Type::Label) {
+    text.setFont(io_get_default_font());
+    text.setCharacterSize(24);
+
+    setString(string);
+}
+
+void LabelElement::setString(const sf::String &string) {
+    text.setString(string);
+    fit();
+}
+
 void LabelElement::setFillColor(const sf::Color &color) {
     text.setFillColor(color);
+}
+
+void LabelElement::setCharacterSize(unsigned int size) {
+    text.setCharacterSize(size);
+    fit();
 }
 
 void LabelElement::setPosition(const sf::Vector2f &pos) {
@@ -63,12 +72,12 @@ void LabelElement::setPosition(const sf::Vector2f &pos) {
 }
 
 void LabelElement::update() {
-    if (hidden)
+    if (invisible)
         return;
 }
 
 void LabelElement::draw() {
-    if (hidden)
+    if (invisible)
         return;
     io_draw_callback(text);
 }

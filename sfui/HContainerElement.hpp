@@ -13,8 +13,8 @@ public:
     explicit HContainerElement(float margin, float spacing)
         : ContainerInterface(Type::HContainer, margin, spacing) {}
 
-    void layout_impl() override;
-    void fit_impl() override;
+    void layout() override;
+    void fit() override;
 };
 
 }

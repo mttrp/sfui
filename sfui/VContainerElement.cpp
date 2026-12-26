@@ -5,7 +5,7 @@
 #include "VContainerElement.hpp"
 
 namespace sfui {
-void VContainerElement::fit_impl() {
+void VContainerElement::fit() {
     float w = 0.0f;
     float h = margin;
     for (int i = 0; i < elements.size(); i++) {
@@ -28,7 +28,7 @@ void VContainerElement::fit_impl() {
     back.setSize({w, h});
 }
 
-void VContainerElement::layout_impl() {
+void VContainerElement::layout() {
     float x = margin + back.getPosition().x;
     float y = margin + back.getPosition().y;
     for (auto* e : elements) {

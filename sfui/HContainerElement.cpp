@@ -6,7 +6,7 @@
 
 namespace sfui {
 
-void HContainerElement::fit_impl() {
+void HContainerElement::fit() {
     float w = margin;
     float h = 0.0f;
     for (int i = 0; i < elements.size(); i++) {
@@ -30,7 +30,7 @@ void HContainerElement::fit_impl() {
     back.setSize({w, h});
 }
 
-void HContainerElement::layout_impl() {
+void HContainerElement::layout() {
     float x = margin + back.getPosition().x;
     float y = margin + back.getPosition().y;
     for (auto* e : elements) {

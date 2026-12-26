@@ -11,12 +11,13 @@
 namespace sfui {
 
 class TextButton : public ButtonInterface {
-public:
     sf::RectangleShape back;
     LabelElement* inner = nullptr;
 
-    TextButton(const std::string& string, float outline);
     float margin = 0.0f;
+public:
+
+    TextButton(const std::string& string, float outline);
 
     void setPosition(const sf::Vector2f &pos) override;
 

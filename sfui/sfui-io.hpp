@@ -17,9 +17,8 @@ const sf::Texture& io_get_texture(const std::string& path);
 const sf::Font& io_get_default_font();
 
 sf::Vector2f io_mouse_get_local_pos();
-sf::Vector2f io_mouse_get_global_pos();
-float io_mouse_get_frame_scroll(); // TODO: whaet the fuck is this name
 void io_mouse_set_pos(const sf::Vector2i& pos);
+float io_mouse_get_frame_scroll();
 
 void io_set_cursor_visible(bool visible);
 void io_set_cursor(sf::Cursor::Type type);

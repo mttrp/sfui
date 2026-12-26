@@ -6,87 +6,54 @@
 
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Graphics/RenderTexture.hpp>
+#include <utility>
 
 #include "sfui-io.hpp"
 
 namespace sfui {
-void ScrollBarElement::prerender(float length) {
-    // constexpr int DIVISIONS_NUM = 20;
-    constexpr float WIDTH = 16.0f;
-    constexpr float THICKNESS = WIDTH / 8.0f;
-    constexpr float OUTLINE = 1.0f;
-
-    // float divStep = (length) / DIVISIONS_NUM;
-
-    sf::RenderTexture canvas;
-    canvas.create(WIDTH, length);
-    canvas.clear(sf::Color::Transparent);
-
-    sf::RectangleShape rect;
-    rect.setFillColor(sf::Color(255, 255, 255));
-    rect.setOutlineThickness(OUTLINE);
-    rect.setOutlineColor(sf::Color::Black);
-    rect.setSize(sf::Vector2f(THICKNESS, length - OUTLINE * 2.0f));
-    rect.setPosition(WIDTH / 2.0f - THICKNESS / 2.0f - OUTLINE, OUTLINE);
-
-    canvas.draw(rect);
-
-    // rect.setSize(sf::Vector2f(WIDTH - OUTLINE * 2.0f, THICKNESS));
-    // rect.setPosition(OUTLINE, OUTLINE);
-    // for (int i = 0; i < DIVISIONS_NUM; i++) {
-    //     canvas.draw(rect);
-    //     rect.move(0, divStep);
-    // }
-
-    barTexture = canvas.getTexture();
-    barSprite.setTexture(barTexture);
-    barSprite.setScale(2, 2);
-}
 
 void ScrollBarElement::grab() {
-    auto delta = -io_mouse_get_frame_scroll() / 1.5f;
+    // TODO: piece of shit
+    float y = io_mouse_get_local_pos().y;
 
-    setValue(getValue() + delta);
+    y -= getPosition().y;
+    y = 100.0f * ((length - y) / length);
+    y += scrollerCircle.getRadius();
+
+    setValue(y);
 }
 
 ScrollBarElement::ScrollBarElement(float length, bool showPercentage)
-    : Element(Type::ScrollBar), showPercentage(showPercentage) {
-    auto& txr = io_get_texture("hud/scroller.png");
-    scrollerSprite.setTexture(txr);
-    scrollerSprite.setScale(2, 2);
-    scrollerSprite.setOrigin((sf::Vector2f)txr.getSize() / 2.0f);
+    : Element(Type::ScrollBar), showPercentage(showPercentage), length(length) {
+    scrollerCircle.setRadius(8.0f);
+    scrollerCircle.setOrigin(scrollerCircle.getRadius(), scrollerCircle.getRadius());
+
+    barRect.setSize({scrollerCircle.getRadius() / 2.0f, length});
+    barRect.setOrigin(-scrollerCircle.getRadius() / 2.0 - barRect.getSize().x / 2.0f, 0.0f);
 
     text.setFont(io_get_default_font());
     text.setFillColor(sf::Color::White);
     text.setOutlineColor(sf::Color::Black);
-    text.setOutlineThickness(1.0f);
+    text.setOutlineThickness(1.8f);
     text.setCharacterSize(24);
 
-    prerender(length);
+    margin = scrollerCircle.getRadius() * 2.0f;
 
-    margin = txr.getSize().y;
-
-    float w = barTexture.getSize().x * 2.0f;
-    float h = barTexture.getSize().y * 2.0f;
-    if (txr.getSize().x * 2.0f > w) {
-        w = txr.getSize().x * 2.0f;
-        float off = w - barTexture.getSize().x * 2.0f;
-        off /= 4.0f;
-        barSprite.setOrigin(-off, 0);
-    }
+    float w = scrollerCircle.getRadius() * 2.0f;
+    float h = barRect.getSize().y + w;
     h += margin * 2.0f;
 
     bounds.width = w;
     bounds.height = h;
 
-    text.setOrigin(txr.getSize().x, text.getCharacterSize() / 2.0f + 6);
+    text.setOrigin(scrollerCircle.getRadius(), text.getCharacterSize() / 2.0f + 6);
 
     setValue(0.0f);
 }
 
 void ScrollBarElement::setPosition(const sf::Vector2f &pos) {
-    barSprite.setPosition(pos);
-    barSprite.move(0, margin);
+    barRect.setPosition(pos);
+    barRect.move(0, margin);
 
     bounds.left = pos.x;
     bounds.top = pos.y;
@@ -96,30 +63,38 @@ void ScrollBarElement::setPosition(const sf::Vector2f &pos) {
 
 void ScrollBarElement::setValue(float val) {
     val = std::clamp(val, 0.0f, 100.0f);
-    this->val = val;
+    if (this->val != val) {
+        this->val = val;
+        interactionClock.restart();
+        if (callback)
+            callback(this);
+    }
 
     float perc = val / 100.0f;
 
-    float h = barTexture.getSize().y * 2.0f;
-
     float x = bounds.left + bounds.width / 2.0f;
-    float y = bounds.top + h - h * perc;
+    float y = bounds.top + length - length * perc;
 
-    scrollerSprite.setPosition(x, y + margin);
+    scrollerCircle.setPosition(x, y + margin);
+}
+
+void ScrollBarElement::setCallback(scroll_callback cb) {
+    callback = std::move(cb);
+    callback(this);
 }
 
 void ScrollBarElement::onLocked() {
-    barSprite.setColor(sf::Color(128, 128, 128, 255));
-    scrollerSprite.setColor(sf::Color(128, 128, 128, 255));
+    barRect.setFillColor(sf::Color(128, 128, 128, 255));
+    scrollerCircle.setFillColor(sf::Color(128, 128, 128, 255));
 }
 
 void ScrollBarElement::onUnlocked() {
-    barSprite.setColor(sf::Color::White);
-    scrollerSprite.setColor(sf::Color::White);
+    barRect.setFillColor(sf::Color::White);
+    scrollerCircle.setFillColor(sf::Color::White);
 }
 
 void ScrollBarElement::update() {
-    if (hidden || locked)
+    if (invisible || locked)
         return;
 
     if (grabbed) {
@@ -127,46 +102,51 @@ void ScrollBarElement::update() {
 
         if (!sf::Mouse::isButtonPressed(sf::Mouse::Left)) {
             io_set_cursor_visible(true);
-            //io::evproc::keep_mouse_centered = false;
-
-            auto pos = (sf::Vector2i)scrollerSprite.getPosition();
-            pos += (sf::Vector2i)scrollerSprite.getTexture()->getSize() / 2;
-            io_mouse_set_pos(pos);
 
             grabbed = false;
         }
         return;
     }
 
-    auto scrollBounds = scrollerSprite.getGlobalBounds();
+    auto mousePos = io_mouse_get_local_pos();
 
-    if (scrollBounds.contains(io_mouse_get_local_pos())) {
+    auto frameScroll = io_mouse_get_frame_scroll();
+    if (bounds.contains(mousePos) && frameScroll != 0.0f) {
+        setValue(getValue() + frameScroll * 2.0f);
+        return;
+    }
+
+    auto scrollBounds = scrollerCircle.getGlobalBounds();
+
+    if (scrollBounds.contains(mousePos)) {
         io_set_cursor(sf::Cursor::Hand);
 
         if (io_mouse_button_pressed(sf::Mouse::Left)) {
-            grabbed = true;
             io_set_cursor_visible(false);
-            //io::evproc::keep_mouse_centered = true;
+
+            grabbed = true;
         }
         else {
             hovered = true;
         }
+
+        return;
     }
-    else {
-        hovered = false;
-        io_set_cursor(sf::Cursor::Arrow);
-    }
+    hovered = false;
+    io_set_cursor(sf::Cursor::Arrow);
+
 }
 
 void ScrollBarElement::draw() {
-    if (hidden)
+    if (invisible)
         return;
 
-    io_draw_callback(barSprite);
-    io_draw_callback(scrollerSprite);
+    io_draw_callback(barRect);
+    io_draw_callback(scrollerCircle);
 
-    if (showPercentage && (hovered || grabbed)) {
-        text.setPosition(scrollerSprite.getPosition());
+    if (showPercentage &&
+        interactionClock.getElapsedTime() < interactionDelay) {
+        text.setPosition(scrollerCircle.getPosition());
         std::string str = std::to_string(int(val)) + '%';
         text.setString(str);
         io_draw_callback(text);

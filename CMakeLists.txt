@@ -25,10 +25,22 @@ add_library(sfui
         sfui/TextButton.cpp
         sfui/TextButton.hpp
         sfui/VContainerElement.cpp
-        sfui/VContainerElement.hpp)
+        sfui/VContainerElement.hpp
+        xml-to-sfui/xml-to-sfui.cpp
+        xml-to-sfui/xml-to-sfui.hpp)
 
 target_link_libraries(sfui
         sfml-system sfml-window sfml-graphics)
+
+add_library(xml2sfui
+        xml-to-sfui/pugixml/pugixml.cpp
+        xml-to-sfui/xml-to-sfui.cpp
+        xml-to-sfui/xml-to-sfui.hpp
+)
+
+target_link_libraries(xml2sfui
+        sfui
+)
 
 include_directories(.)
 
@@ -39,5 +51,5 @@ if(SFUI_EXAMPLE)
             example/sfui-io.cpp)
 
     target_link_libraries(sfui_ex
-            sfui)
+            xml2sfui)
 endif ()

@@ -1,0 +1,34 @@
+<hcont margin="4" spacing="4">
+    <vcont margin="4" spacing="4">
+        <tbtn attrs="die">Die</tbtn>
+        <tbtn attrs="die">Die</tbtn>
+        <tbtn attrs="die">Die</tbtn>
+        <tbtn attrs="die">Die</tbtn>
+        <tbtn attrs="die">Die</tbtn>
+    </vcont>
+    <vcont margin="4" spacing="4">
+        <label>Fun fact:</label>
+        <vcont margin="8" spacing="4">
+            <label>I fucking hate</label>
+            <label color="#FF00FF" chsize="60">Everyone</label>
+        </vcont>
+        <hcont>
+            <ibtn attrs="yes">yes.png</ibtn>
+            <ibtn attrs="yes">yes.png</ibtn>
+            <ibtn attrs="yes">yes.png</ibtn>
+            <ibtn attrs="yes">yes.png</ibtn>
+            <ibtn attrs="yes">yes.png</ibtn>
+            <ibtn attrs="yes">yes.png</ibtn>
+            <ibtn attrs="yes">yes.png</ibtn>
+            <ibtn attrs="yes">yes.png</ibtn>
+        </hcont>
+    </vcont>
+    <vcont>
+        <label>How much do you hate existing????</label>
+        <hcont>
+            <scroll showperc="true" attrs="ratescroll">120.0</scroll>
+            <label attrs="ratelabel"/>
+        </hcont>
+    </vcont>
+    <vcont margin="4" spacing="4" attrs="messages"/>
+</hcont>

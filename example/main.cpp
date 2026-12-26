@@ -2,11 +2,11 @@
 
 #include <SFML/Graphics.hpp>
 
-#include "../HContainerElement.hpp"
-#include "../IconButton.hpp"
-#include "../ScrollBarElement.hpp"
-#include "../TextButton.hpp"
-#include "../VContainerElement.hpp"
+#include "sfui/HContainerElement.hpp"
+#include "sfui/IconButton.hpp"
+#include "sfui/ScrollBarElement.hpp"
+#include "sfui/TextButton.hpp"
+#include "sfui/VContainerElement.hpp"
 
 int main() {
     window.create(sf::VideoMode(1280, 720), "Fuck you");

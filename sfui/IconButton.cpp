@@ -20,6 +20,19 @@ IconButton::IconButton(const std::string &txrName)
     bounds.height = txr.getSize().y * 2;
 }
 
+void IconButton::setColor(const sf::Color &color) {
+    sprite.setColor(color);
+}
+
+void IconButton::setTexture(const sf::Texture &newTexture) {
+    sprite.setTexture(newTexture);
+    // for some reason sfml (atleast 2.5 (the most based version of sfml))
+    // leaves texture rect unchanged when applying new texture
+    sprite.setTextureRect(sf::IntRect(
+        0, 0,
+        newTexture.getSize().x, newTexture.getSize().y));
+}
+
 void IconButton::setPosition(const sf::Vector2f &pos) {
     ButtonInterface::setPosition(pos);
 

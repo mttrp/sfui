@@ -19,6 +19,9 @@ public:
 
     TextButton(const std::string& string, float outline);
 
+    // this one feels really wrong to me but at the same time it is a flexible approach so why not
+    LabelElement* getLabel() const { return inner; }
+
     void setPosition(const sf::Vector2f &pos) override;
 
     void update_impl() override;

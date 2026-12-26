@@ -95,6 +95,16 @@ void ContainerInterface::makeTransparent() {
     back.setFillColor(sf::Color::Transparent);
 }
 
+void ContainerInterface::setMargin(float newMargin) {
+    margin = newMargin;
+    rebuild();
+}
+
+void ContainerInterface::setSpacing(float newSpacing) {
+    spacing = newSpacing;
+    rebuild();
+}
+
 void ContainerInterface::setPosition(const sf::Vector2f &pos) {
     auto delta = pos - back.getPosition();
     bounds.left += delta.x;

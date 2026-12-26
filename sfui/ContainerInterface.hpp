@@ -37,6 +37,12 @@ public:
 
     void makeTransparent();
 
+    float getMargin() const { return margin; }
+    float getSpacing() const { return spacing; }
+
+    void setMargin(float newMargin);
+    void setSpacing(float newSpacing);
+
     void setPosition(const sf::Vector2f &pos) override;
 
     void update() override;

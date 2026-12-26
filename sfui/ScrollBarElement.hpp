@@ -46,10 +46,11 @@ public:
 
     // 0.0f - 100.0f
     void setValue(float val);
+    void setCallback(scroll_callback cb);
+
     float getValue() const {
         return val;
     }
-    void setCallback(scroll_callback cb);
 
     void onLocked() override;
     void onUnlocked() override;

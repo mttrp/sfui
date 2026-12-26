@@ -14,6 +14,13 @@ class IconButton : public ButtonInterface {
 public:
     explicit IconButton(const std::string& txrName);
 
+    void setColor(const sf::Color& color);
+    void setTexture(const sf::Texture& newTexture);
+
+    const sf::Color& getColor() const { return sprite.getColor(); }
+                                            // iconbutton is supposed to never have a 'null' texture
+    const sf::Texture& getTexture() const { return *sprite.getTexture(); }
+
     void setPosition(const sf::Vector2f &pos) override;
 
     void update_impl() override;

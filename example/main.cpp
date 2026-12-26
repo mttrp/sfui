@@ -92,9 +92,9 @@ void post_configuration() {
     for (auto* el : dieBtns) {
         if (el->isButton()) {
             auto* btn = (sfui::ButtonInterface*)el;
-            btn->callback = [](auto) {
+            btn->setCallback([](auto) {
                 std::exit(1);
-            };
+            });
         }
     }
 
@@ -102,11 +102,11 @@ void post_configuration() {
     for (auto* el : yesBtns) {
         if (el->isButton()) {
             auto* btn = (sfui::ButtonInterface*)el;
-            btn->callback = [](auto) {
+            btn->setCallback([](auto) {
                 auto* messages = (sfui::ContainerInterface*)root->querySelector("messages")[0];
                 auto label = new sfui::LabelElement("ijijiji");
                 messages->push(label);
-            };
+            });
         }
     }
 

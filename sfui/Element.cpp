@@ -17,6 +17,10 @@ void Element::delAttribute(const std::string &attr) {
     attributes.erase(attr);
 }
 
+void Element::setInvisible(bool newInvisible) {
+    invisible = newInvisible;
+}
+
 void filter_out_by_type(std::vector<Element *> &vec, Element::Type typeToErase) {
     for (auto it = vec.begin(); it != vec.end(); ++it) {
         if (int((*it)->type) & int(typeToErase)) {

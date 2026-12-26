@@ -18,6 +18,7 @@ const button_callback void_cb = [](auto){};
 class ButtonInterface : public Element {
 protected:
     sf::RectangleShape mask;
+    button_callback callback;
 
     bool hovered = false;
     bool pressed = false;
@@ -25,10 +26,11 @@ protected:
     virtual void update_impl() = 0;
     virtual void draw_impl() = 0;
 public:
-    button_callback callback;
     bool holdable = false;
 
     explicit ButtonInterface(Type type);
+
+    void setCallback(button_callback cb);
 
     void setPosition(const sf::Vector2f& pos) override;
 

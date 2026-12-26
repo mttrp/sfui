@@ -4,12 +4,18 @@
 
 #include "ButtonInterface.hpp"
 
+#include <utility>
+
 #include "sfui-io.hpp"
 
 namespace sfui {
 ButtonInterface::ButtonInterface(Type type)
     : Element(type) {
     mask.setFillColor(sf::Color::Transparent);
+}
+
+void ButtonInterface::setCallback(button_callback cb) {
+    callback = std::move(cb);
 }
 
 void ButtonInterface::setPosition(const sf::Vector2f &pos) {

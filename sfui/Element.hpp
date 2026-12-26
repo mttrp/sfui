@@ -14,6 +14,15 @@ class ContainerInterface;
 class Element {
     std::set<std::string> attributes;
 protected:
+    bool deleteRq = false;
+
+    // Element input is disabled (if it has some)
+    bool locked = false;
+    // Element is invisible but still takes up place in containers
+    bool invisible = false;
+    // TODO: not implemented
+    // Element is stored in the container but doesn't get processed in any way
+    // bool hidden = false;
 
     virtual void onLocked() {}
     virtual void onUnlocked() {}
@@ -43,16 +52,6 @@ public:
     }
 
     ContainerInterface* parent = nullptr;
-    bool deleteRq = false;
-
-    // Element input is disabled (if it has some)
-    bool locked = false;
-    // Element is invisible but still takes up place in containers
-    bool invisible = false;
-
-    // TODO: not implemented
-    // Element is stored in the container but doesn't get processed in any way
-    // bool hidden = false;
 
     sf::FloatRect bounds;
 
@@ -71,14 +70,22 @@ public:
         locked = false;
     }
 
+    void setInvisible(bool newInvisible);
+
+    [[nodiscard]] bool isLocked() const { return locked; }
+    [[nodiscard]] bool isInvisible() const { return invisible; }
+
     virtual void setPosition(const sf::Vector2f& pos) = 0;
+    void move(const sf::Vector2f& delta) {
+        setPosition(getPosition() + delta);
+    }
+
     // not sure if that should be virtual or this implementation is enough
     [[nodiscard]] sf::Vector2f getPosition() const {
         return bounds.getPosition();
     }
-
-    void move(const sf::Vector2f& delta) {
-        setPosition(getPosition() + delta);
+    [[nodiscard]] sf::Vector2f getSize() const {
+        return bounds.getSize();
     }
 
     virtual void update() = 0;
